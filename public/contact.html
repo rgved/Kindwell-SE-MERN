@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="contact.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="page-header">
+        <div class="container header-content">
+            <div class="brand-logo">
+                <img src="Image/onlylogo.png" alt="Kindwell Logo" style="height: 30px; width: auto;">
+                <a href="index.html" class="logo">Kindwell</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="all-ngos.html">View NGOs Nearby</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                    <li><a href="#profile">My Profile</a></li>
+                </ul>
+            </nav>
+            <button class="signin-btn">Sign in</button>
+        </div>
+    </header>
+
+    <main class="contact-main container">
+        <div class="contact-card">
+            <h1 class="card-heading">Get in Touch</h1>
+            <p class="card-subheading">We would love to hear from you. Send us a message and we'll get back to you as soon as we can.</p>
+
+            <div class="contact-grid">
+                <!-- Contact Form Section -->
+                <div class="contact-form-section">
+                    
+                </div>
+                
+                <!-- Contact Info Section -->
+                <div class="contact-info-section">
+                    <h3>Contact Information</h3>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>123 Kindwell Street,<br>Mumbai, Maharashtra, India</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <p>+91 98765 43210</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@Kindwell.com</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="contact.js"></script>
+</body>
+
+<style>
+    /* General Styles */
+:root {
+    --primary-color: #3f51b5;
+    --secondary-color: #fdd835;
+    --accent-color: #4caf50;
+    --text-color-dark: #333;
+    --text-color-light: #f4f4f4;
+    --bg-light: #f9f9f9;
+    --card-bg: #ffffff;
+    --card-shadow: rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+    --transition-speed: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color-dark);
+    background-color: var(--bg-light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+ul {
+    list-style: none;
+}
+
+/* Header */
+.page-header {
+    background-color: #fff;
+    padding: 15px 0;
+    box-shadow: 0 2px 4px var(--card-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.page-header .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.brand-logo img {
+    height: 30px;
+    width: auto;
+}
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: 1px;
+}
+
+.page-header nav ul {
+    display: flex;
+}
+
+.page-header nav ul li {
+    margin-left: 30px;
+}
+
+.page-header nav ul li a {
+    color: var(--text-color-dark);
+    font-weight: 400;
+    font-size: 1rem;
+    position: relative;
+    transition: color var(--transition-speed);
+}
+.page-header nav ul li a:hover {
+    color: var(--primary-color);
+}
+.signin-btn {
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all var(--transition-speed);
+    border: none;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-size: 0.9rem;
+}
+.signin-btn:hover {
+    background-color: #303f9f;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--card-shadow);
+}
+
+
+/* Main Content Styles */
+.contact-main {
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.contact-card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: 0 15px 40px var(--card-shadow);
+    padding: 40px;
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+.card-heading {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.card-subheading {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.contact-grid {
+    display: flex;
+    gap: 40px;
+    text-align: left;
+}
+.contact-form-section {
+    flex: 2;
+}
+.contact-info-section {
+    flex: 1;
+    background-color: #f8f8f8;
+    border-radius: var(--border-radius);
+    padding: 20px;
+}
+.contact-info-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.info-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+.info-item p {
+    margin: 0;
+    color: #555;
+}
+.social-links {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+}
+.social-links a {
+    font-size: 1.5rem;
+    color: #888;
+    transition: color var(--transition-speed);
+}
+.social-links a:hover {
+    color: var(--primary-color);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color var(--transition-speed);
+}
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+.primary-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--accent-color);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+}
+.primary-btn:hover { background-color: #388e3c; }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .contact-grid {
+        flex-direction: column;
+    }
+    .contact-info-section {
+        margin-top: 20px;
+    }
+    .card-heading {
+        font-size: 2rem;
+    }
+    .card-subheading {
+        font-size: 1rem;
+    }
+}
+@media (max-width: 480px) {
+    .contact-card {
+        padding: 20px;
+    }
+    .contact-info-section {
+        padding: 15px;
+    }
+}
+</style>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const contactForm = document.getElementById('contactForm');
+
+    contactForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        // Collect form data
+        const formData = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            subject: document.getElementById('subject').value,
+            message: document.getElementById('message').value
+        };
+
+        // In a real application, you would send this to a backend service
+        console.log('Contact form submitted:', formData);
+
+        // Display a confirmation to the user
+        alert('Thank you for your message! We will get back to you shortly.');
+        
+        // Reset the form after submission
+        contactForm.reset();
+    });
+});
+</script>
+</html>

@@ -1,0 +1,288 @@
+/* General Styles */
+:root {
+    --primary-color: #3f51b5; /* A shade of blue for branding */
+    --secondary-color: #fdd835; /* A complementary yellow for highlights */
+    --text-color-dark: #333;
+    --text-color-light: #f4f4f4;
+    --bg-light: #f9f9f9;
+    --card-bg: #ffffff;
+    --card-shadow: rgba(0, 0, 0, 0.1);
+    --border-radius: 15px; /* Larger border-radius for the main card */
+    --input-border-color: #ccc;
+    --input-focus-border: var(--primary-color);
+    --doodle-bg-color: #f0f0f0; /* Light gray for the doodle background */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color-dark);
+    background-color: var(--doodle-bg-color); /* Set the base background color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ensure it takes full viewport height */
+    overflow: hidden; /* Hide overflow from animations if any */
+}
+
+/* New: Generic container for consistent padding */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px; /* Added horizontal padding */
+}
+
+/* Background Doodle (You will provide the image path here) */
+.registration-page-wrapper {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* --- Your Background Doodle Image Goes Here --- */
+    background-image: url('Image/background_doodle.png'); /* Replace with your actual image path */
+    background-repeat: repeat; /* The image is a doodle, so repeat it */
+    background-size: 150px; /* Adjust size of each doodle tile as needed */
+    background-attachment: fixed; /* Optional: for parallax effect */
+    animation: backgroundPan 60s linear infinite; /* Subtle background movement */
+}
+
+/* Registration Card */
+.registration-card {
+    background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white card */
+    border-radius: var(--border-radius);
+    box-shadow: 0 15px 40px var(--card-shadow);
+    display: flex;
+    max-width: 900px; /* Max width for the card */
+    width: 90%; /* Responsive width */
+    overflow: hidden; /* Ensure content stays within borders */
+    transform: scale(0.95); /* Initial scale for entry animation */
+    opacity: 0; /* Initial opacity for entry animation */
+    animation: cardEntry 0.8s ease-out forwards; /* Card entry animation */
+}
+
+.card-left {
+    /* background: linear-gradient(135deg, var(--primary-color), #f3f3f3); Gradient background */
+    color: var(--text-color-light);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex: 1; /* Takes equal space with card-right */
+    min-width: 300px; /* Minimum width for the left side */
+}
+
+.logo-placeholder {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.animated-logo {
+    animation: pulse 2s infinite alternate; /* Logo pulse animation */
+}
+
+.tagline {
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.5;
+    opacity: 0.8;
+}
+
+.card-right {
+    padding: 40px;
+    flex: 1; /* Takes equal space */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.registration-form h2 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 25px;
+    position: relative; /* For label animation */
+}
+
+.input-group label {
+    position: absolute;
+    top: 12px;
+    left: 15px;
+    color: #888;
+    font-size: 1rem;
+    pointer-events: none; /* Make label unclickable */
+    transition: all 0.2s ease-out;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--input-border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+    background-color: #fefefe;
+    color: var(--text-color-dark);
+}
+
+.input-group input:focus {
+    border-color: var(--input-focus-border);
+    box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.2); /* Light primary shadow */
+}
+
+/* Refined Label animation for input fields */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group input.has-value + label {
+    top: -10px;
+    left: 10px;
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 0 5px;
+    border-radius: 3px;
+    transform: translateY(-5px);
+}
+
+/* Removed the transparent placeholder */
+/* .input-group input::placeholder {
+    color: transparent;
+} */
+
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    accent-color: var(--primary-color); /* Style checkbox directly */
+    cursor: pointer;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px 20px;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.submit-btn:hover {
+    background-color: #303f9f; /* Darker shade */
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(63, 81, 181, 0.3);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* Animations */
+@keyframes cardEntry {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.9; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes backgroundPan {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .registration-card {
+        flex-direction: column; /* Stack columns on small screens */
+        width: 95%;
+    }
+
+    .card-left {
+        min-width: unset; /* Remove min-width restriction */
+        padding: 30px;
+        border-radius: var(--border-radius) var(--border-radius) 0 0; /* Rounded top corners */
+    }
+
+    .card-right {
+        padding: 30px;
+    }
+
+    .registration-form h2 {
+        font-size: 1.7rem;
+        margin-bottom: 25px;
+    }
+
+    .logo-placeholder {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .registration-card {
+        max-width: 100%; /* Even wider on very small screens */
+        border-radius: 0; /* No border-radius on very small screens for edge-to-edge feel */
+    }
+
+    .card-left, .card-right {
+        padding: 25px;
+    }
+
+    .registration-form h2 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+    .input-group label {
+        font-size: 0.9rem;
+    }
+    .input-group input {
+        padding: 10px 12px;
+        font-size: 0.95rem;
+    }
+    .checkbox-group {
+        font-size: 0.85rem;
+    }
+    .submit-btn {
+        font-size: 1rem;
+        padding: 12px 15px;
+    }
+}

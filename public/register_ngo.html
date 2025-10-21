@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kindwell - NGO Registration</title>
+    <link rel="stylesheet" href="ngo-register.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <div class="registration-page-wrapper">
+        <div class="registration-card">
+            <div class="card-left">
+                <img src="Image/kindwell_image_name_logo.png" alt="Kindwell NGO Logo">
+            </div>
+            <div class="card-right">
+                <form id="ngoRegistrationForm" action="/ngo" method="POST" enctype="multipart/form-data">
+                    <div class="input-group">
+                        <input type="text" id="ngo-name" name="name" required placeholder=" ">
+                        <label for="ngo-name">NGO Name</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="reg-no" name="reg_no" required placeholder=" ">
+                        <label for="reg-no">Registration Number</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="contact-person" name="contact_person" required placeholder=" ">
+                        <label for="contact-person">Contact Person Name</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" name="email" required placeholder=" ">
+                        <label for="email">Email Address</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="tel" id="phone" name="phone" required placeholder=" ">
+                        <label for="phone">Phone Number</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="location" name="location" required placeholder=" ">
+                        <label for="location">City & State</label>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="mission" name="mission" rows="3" required placeholder=" "></textarea>
+                        <label for="mission">Brief Mission Statement</label>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="about-us" name="about_us" rows="3" required placeholder=" "></textarea>
+                        <label for="about-us">About Your NGO</label>
+                    </div>
+                    <div class="input-group file-upload">
+                        <label for="ngo-logo" class="file-label">
+                            <i class="fas fa-upload"></i> Upload NGO Logo
+                            <span id="file-name" style="margin-left:10px; font-weight:500;">No file chosen</span>
+                        </label>
+                        <input type="file" id="ngo-logo" name="logo" accept="image/*">
+                    </div>
+                    <div class="input-group">
+                        <button type="submit" class="submit-btn">Register NGO</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const ngoForm = document.getElementById('ngoRegistrationForm');
+        const fileInput = document.getElementById('ngo-logo');
+        const fileNameSpan = document.getElementById('file-name');
+    
+        // Show chosen file name
+        fileInput.addEventListener('change', () => {
+            fileNameSpan.textContent = fileInput.files.length > 0 
+                ? fileInput.files[0].name 
+                : "No file chosen";
+        });
+    
+        ngoForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+    
+            // ------------------ FRONTEND VALIDATION ------------------
+            const name = document.getElementById('ngo-name').value.trim();
+            const regNo = document.getElementById('reg-no').value.trim();
+            const contactPerson = document.getElementById('contact-person').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const location = document.getElementById('location').value.trim();
+            const mission = document.getElementById('mission').value.trim();
+            const aboutUs = document.getElementById('about-us').value.trim();
+    
+            if (name.length < 3) { alert("NGO Name must be at least 3 characters."); return; }
+            if (regNo.length < 3) { alert("Registration Number seems too short."); return; }
+            if (contactPerson.length < 3) { alert("Contact Person Name must be at least 3 characters."); return; }
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) { alert("Invalid email address."); return; }
+            const phonePattern = /^\d{10}$/;
+            if (!phonePattern.test(phone)) { alert("Phone must be 10 digits."); return; }
+            if (location.length < 3) { alert("Location must be valid."); return; }
+    
+            if (!fileInput.files[0]) { alert("Please upload a logo"); return; }
+            const validTypes = ["image/jpeg", "image/png", "image/gif"];
+            if (!validTypes.includes(fileInput.files[0].type)) { alert("Logo must be JPG, PNG, or GIF."); return; }
+            if (fileInput.files[0].size > 2 * 1024 * 1024) { alert("Logo size should be under 2MB."); return; }
+    
+            // ------------------ SUBMIT FORM ------------------
+            const formData = new FormData();
+            formData.append("name", name);
+            formData.append("reg_no", regNo);
+            formData.append("contact_person", contactPerson);
+            formData.append("email", email);
+            formData.append("phone", phone);
+            formData.append("location", location);
+            formData.append("mission", mission);
+            formData.append("about_us", aboutUs);
+            formData.append("logo", fileInput.files[0]);
+    
+            try {
+                const res = await fetch('/ngo', {
+                    method: 'POST',
+                    body: formData
+                });
+    
+                let result = {};
+                try { 
+                    result = await res.json(); 
+                } catch { 
+                    result = { message: await res.text() }; 
+                }
+    
+                if (res.ok) {
+                    // ✅ Successful registration
+                    //alert(result.message || "");
+                    window.location.href = `ngoServices.html?email=${encodeURIComponent(email)}`;
+                } else {
+                    // ❌ Registration failed
+                    alert(result.error || result.message || "Registration failed.");
+                    console.error(result);
+                }
+            } catch (err) {
+                console.error("Server error:", err);
+                alert('Server error. Try again later.');
+            }
+        });
+    });
+    </script>
+    
+    
+    
+    
+    
+    
+    <style>
+    /* General Styles */
+    :root {
+        --primary-color: #3f51b5; /* A shade of blue for branding */
+        --secondary-color: #fdd835; /* A complementary yellow for highlights */
+        --text-color-dark: #333;
+        --text-color-light: #f4f4f4;
+        --bg-light: #f9f9f9;
+        --card-bg: #ffffff;
+        --card-shadow: rgba(0, 0, 0, 0.1);
+        --border-radius: 15px; /* Larger border-radius for the main card */
+        --input-border-color: #ccc;
+        --input-focus-border: var(--primary-color);
+        --doodle-bg-color: #f0f0f0; /* Light gray for the doodle background */
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Poppins', sans-serif;
+        line-height: 1.6;
+        color: var(--text-color-dark);
+        background-color: var(--doodle-bg-color);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start; /* 👈 push content from top instead of center */
+        min-height: 100vh;
+        overflow-y: auto; /* 👈 allow vertical scroll */
+    }
+    
+    /* New: Generic container for consistent padding */
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px; /* Added horizontal padding */
+    }
+    
+    /* Background Doodle (You will provide the image path here) */
+    .registration-page-wrapper {
+        width: 100%;
+        min-height: 100vh; /* 👈 use min-height so it grows */
+        display: flex;
+        justify-content: center;
+        align-items: flex-start; /* 👈 align from top */
+        padding: 40px 20px; /* 👈 add padding for breathing space */
+        background-image: url('Image/background_doodle.png');
+        background-repeat: repeat;
+        background-size: 150px;
+        background-attachment: fixed;
+        animation: backgroundPan 60s linear infinite;
+    }
+    
+    /* Registration Card */
+    .registration-card {
+        background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white card */
+        border-radius: var(--border-radius);
+        box-shadow: 0 15px 40px var(--card-shadow);
+        display: flex;
+        max-width: 900px; /* Max width for the card */
+        width: 90%; /* Responsive width */
+        overflow: hidden; /* Ensure content stays within borders */
+        transform: scale(0.95); /* Initial scale for entry animation */
+        opacity: 0; /* Initial opacity for entry animation */
+        animation: cardEntry 0.8s ease-out forwards; /* Card entry animation */
+    }
+    
+    .card-left {
+        /* background: linear-gradient(135deg, var(--primary-color), #f3f3f3); Gradient background */
+        color: var(--text-color-light);
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        flex: 1; /* Takes equal space with card-right */
+        min-width: 300px; /* Minimum width for the left side */
+        
+    }
+    
+    .card-left-logo{
+         height: 250px; /* Example: Sets the height to 150 pixels */
+        width: auto;   
+    }
+    .input-group textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid var(--input-border-color);
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 1rem;
+        outline: none;
+        resize: vertical;
+        transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+    }
+    
+    .input-group textarea:focus {
+        border-color: var(--input-focus-border);
+        box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.2);
+    }
+    
+    .input-group textarea:focus + label,
+    .input-group textarea:not(:placeholder-shown) + label,
+    .input-group textarea.has-value + label {
+        top: -10px;
+        left: 10px;
+        font-size: 0.8rem;
+        color: var(--primary-color);
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 0 5px;
+        border-radius: 3px;
+        transform: translateY(-5px);
+    }
+    .logo-placeholder {
+        font-size: 3rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+        text-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    }
+    
+    .animated-logo {
+        animation: pulse 2s infinite alternate; /* Logo pulse animation */
+    }
+    
+    .tagline {
+        font-size: 1.1rem;
+        font-weight: 300;
+        line-height: 1.5;
+        opacity: 0.8;
+    }
+    
+    .card-right {
+        padding: 40px;
+        flex: 1; /* Takes equal space */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .registration-form h2 {
+        font-size: 2rem;
+        color: var(--primary-color);
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    
+    .input-group {
+        margin-bottom: 25px;
+        position: relative; /* For label animation */
+    }
+    
+    .input-group label {
+        position: absolute;
+        top: 12px;
+        left: 15px;
+        color: #888;
+        font-size: 1rem;
+        pointer-events: none; /* Make label unclickable */
+        transition: all 0.2s ease-out;
+    }
+    
+    .input-group input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid var(--input-border-color);
+        border-radius: 8px;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+        background-color: #fefefe;
+        color: var(--text-color-dark);
+    }
+    
+    .input-group input:focus {
+        border-color: var(--input-focus-border);
+        box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.2); /* Light primary shadow */
+    }
+    
+    /* Refined Label animation for input fields */
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label,
+    .input-group input.has-value + label {
+        top: -10px;
+        left: 10px;
+        font-size: 0.8rem;
+        color: var(--primary-color);
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 0 5px;
+        border-radius: 3px;
+        transform: translateY(-5px);
+    }
+    
+    /* Removed the transparent placeholder */
+    /* .input-group input::placeholder {
+        color: transparent;
+    } */
+    
+    
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 30px;
+        font-size: 0.95rem;
+    }
+    
+    .checkbox-group input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        margin-right: 10px;
+        accent-color: var(--primary-color); /* Style checkbox directly */
+        cursor: pointer;
+    }
+    
+    .submit-btn {
+        width: 100%;
+        padding: 15px 20px;
+        background-color: var(--primary-color);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    
+    .submit-btn:hover {
+        background-color: #303f9f; /* Darker shade */
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(63, 81, 181, 0.3);
+    }
+    
+    .submit-btn:active {
+        transform: translateY(0);
+        box-shadow: none;
+    }
+    
+    /* Animations */
+    @keyframes cardEntry {
+        from {
+            opacity: 0;
+            transform: scale(0.8);
+            filter: blur(5px);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+            filter: blur(0);
+        }
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.05); opacity: 0.9; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes backgroundPan {
+        0% { background-position: 0% 0%; }
+        100% { background-position: 100% 100%; }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .registration-card {
+            flex-direction: column; /* Stack columns on small screens */
+            width: 95%;
+        }
+    
+        .card-left {
+            min-width: unset; /* Remove min-width restriction */
+            padding: 30px;
+            border-radius: var(--border-radius) var(--border-radius) 0 0; /* Rounded top corners */
+        }
+    
+        .card-right {
+            padding: 30px;
+        }
+    
+        .registration-form h2 {
+            font-size: 1.7rem;
+            margin-bottom: 25px;
+        }
+    
+        .logo-placeholder {
+            font-size: 2.5rem;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .registration-card {
+            max-width: 100%; /* Even wider on very small screens */
+            border-radius: 0; /* No border-radius on very small screens for edge-to-edge feel */
+        }
+    
+        .card-left, .card-right {
+            padding: 25px;
+        }
+    
+        .registration-form h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            font-size: 0.9rem;
+        }
+        .input-group input {
+            padding: 10px 12px;
+            font-size: 0.95rem;
+        }
+        .checkbox-group {
+            font-size: 0.85rem;
+        }
+        .submit-btn {
+            font-size: 1rem;
+            padding: 12px 15px;
+        }
+    }
+    </style>
+
+    
+       
+</html>

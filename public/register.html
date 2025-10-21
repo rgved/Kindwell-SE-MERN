@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kindwell - Register</title>
+    <link rel="stylesheet" href="register.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="registration-page-wrapper">
+        <div class="registration-card">
+            <div class="card-left">
+                <!-- <div class="logo-placeholder animated-logo">Kindwell</div>
+                <p class="tagline">Join us in building a better future!</p> -->
+                <img src="Image/kindwell_image_name_logo.png" alt="">
+            </div>
+            <div class="card-right">
+                <form action="/user" method="POST" enctype="multipart/form-data">
+                    <h2>Register</h2>
+                
+                    <div class="input-group">
+                        <label for="name"></label>
+                        <input type="text" id="name" name="name" placeholder="Your Full Name" required>
+                    </div>
+                
+                    <div class="input-group">
+                        <label for="work"></label>
+                        <input type="text" id="work" name="work" placeholder="e.g., Engineer, Student" required>
+                    </div>
+                
+                    <div class="input-group">
+                        <label for="age"></label>
+                        <input type="number" id="age" name="age" placeholder="Your Age" min="18" max="99" required>
+                    </div>
+                
+                    <div class="input-group">
+                        <label for="email"></label>
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                
+                    <div class="input-group">
+                        <label for="phone"></label>
+                        <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required>
+                    </div>
+                
+                    <div class="input-group">
+                        <label for="address"></label>
+                        <input type="text" id="address" name="address" placeholder="Your Address" required>
+                    </div>
+                
+                    <div class="input-group">
+                        <label for="profilePic" class="file-label">Upload Profile Picture</label>
+                        <input type="file" id="profilePic" name="profilePic" accept="image/*">
+                    </div>
+                
+                    <div class="input-group">
+                        <button type="submit" class="submit-btn animated-button">Register Now</button>
+                    </div>
+                </form>
+                
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // register.js
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.querySelector("form");
+    const nameInput = document.getElementById("name");
+    const workInput = document.getElementById("work");
+    const ageInput = document.getElementById("age");
+    const emailInput = document.getElementById("email");
+    const phoneInput = document.getElementById("phone");
+    const addressInput = document.getElementById("address");
+    const profilePicInput = document.getElementById("profilePic");
+
+    form.addEventListener("submit", (e) => {
+        // Trim values
+        const name = nameInput.value.trim();
+        const work = workInput.value.trim();
+        const age = parseInt(ageInput.value.trim());
+        const email = emailInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const address = addressInput.value.trim();
+
+        // Name validation
+        if (name.length < 3) {
+            alert("Name must be at least 3 characters long.");
+            e.preventDefault();
+            return;
+        }
+
+        // Work/Profession validation
+        if (work.length < 2) {
+            alert("Please enter a valid work/profession.");
+            e.preventDefault();
+            return;
+        }
+
+        // Age validation
+        if (isNaN(age) || age < 18 || age > 99) {
+            alert("Age must be a number between 18 and 99.");
+            e.preventDefault();
+            return;
+        }
+
+        // Email validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            alert("Please enter a valid email address.");
+            e.preventDefault();
+            return;
+        }
+
+        // Phone validation (10 digits, numeric)
+        const phonePattern = /^\d{10}$/;
+        if (!phonePattern.test(phone)) {
+            alert("Please enter a valid 10-digit phone number.");
+            e.preventDefault();
+            return;
+        }
+
+        // Address validation
+        if (address.length < 5) {
+            alert("Please enter a valid address.");
+            e.preventDefault();
+            return;
+        }
+
+        // Profile picture optional, but if chosen, check file type
+        if (profilePicInput.files.length > 0) {
+            const file = profilePicInput.files[0];
+            const validTypes = ["image/jpeg", "image/png", "image/gif"];
+            if (!validTypes.includes(file.type)) {
+                alert("Profile picture must be JPG, PNG, or GIF.");
+                e.preventDefault();
+                return;
+            }
+            if (file.size > 2 * 1024 * 1024) { // 2MB max
+                alert("Profile picture size should be under 2MB.");
+                e.preventDefault();
+                return;
+            }
+        }
+
+        // All validations passed, form will submit normally
+    });
+});
+
+    </script>
+</body>
+</html>

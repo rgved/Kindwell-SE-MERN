@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Interests</title>
+    <link rel="stylesheet" href="fieldOfInterest.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="interests-page-wrapper">
+        <header class="page-header">
+            <div class="container header-content">
+                <a href="index.html" class="logo">Kindwell</a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Explore NGOs</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        
+        <main class="interests-main container">
+            <div class="interests-card animated-card">
+                <h1 class="card-heading">Select Your Volunteer Interests</h1>
+                <p class="card-subheading">Choose all that apply. This helps us find the perfect match for you.</p>
+
+                <div class="interests-grid" id="interestsGrid">
+                    <div class="interest-item" data-interest="Animal Welfare">
+                        <i class="fas fa-paw"></i>
+                        <span>Animal Welfare</span>
+                    </div>
+                    <div class="interest-item" data-interest="Child Education">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Child Education</span>
+                    </div>
+                    <div class="interest-item" data-interest="Food Distribution">
+                        <i class="fas fa-utensils"></i>
+                        <span>Food Distribution</span>
+                    </div>
+                    <div class="interest-item" data-interest="Healthcare">
+                        <i class="fas fa-hand-holding-medical"></i>
+                        <span>Healthcare</span>
+                    </div>
+                    <div class="interest-item" data-interest="Adult Education">
+                        <i class="fas fa-book-open"></i>
+                        <span>Adult Education</span>
+                    </div>
+                    <div class="interest-item" data-interest="Environmental Protection">
+                        <i class="fas fa-leaf"></i>
+                        <span>Environmental Protection</span>
+                    </div>
+                    <div class="interest-item" data-interest="Elderly Care">
+                        <i class="fas fa-user-friends"></i>
+                        <span>Elderly Care</span>
+                    </div>
+                    <div class="interest-item" data-interest="Disaster Relief">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <span>Disaster Relief</span>
+                    </div>
+                    <div class="interest-item" data-interest="Community Development">
+                        <i class="fas fa-city"></i>
+                        <span>Community Development</span>
+                    </div>
+                    <div class="interest-item" data-interest="Arts & Culture">
+                        <i class="fas fa-paint-brush"></i>
+                        <span>Arts & Culture</span>
+                    </div>
+                    <div class="interest-item" data-interest="Sports & Recreation">
+                        <i class="fas fa-running"></i>
+                        <span>Sports & Recreation</span>
+                    </div>
+                    <div class="interest-item" data-interest="Housing Support">
+                        <i class="fas fa-home"></i>
+                        <span>Housing Support</span>
+                    </div>
+                    <div class="interest-item" data-interest="Human Rights">
+                        <i class="fas fa-gavel"></i>
+                        <span>Human Rights</span>
+                    </div>
+                    <div class="interest-item" data-interest="Mental Health">
+                        <i class="fas fa-brain"></i>
+                        <span>Mental Health</span>
+                    </div>
+                    <div class="interest-item" data-interest="Tech for Good">
+                        <i class="fas fa-laptop-code"></i>
+                        <span>Tech for Good</span>
+                    </div>
+                </div>
+
+
+                <div class="button-group">
+                    <button id="deselectAllBtn" class="secondary-btn">Deselect All</button>
+                    <button id="findNgosBtn" class="primary-btn">Find NGOs</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          const interestItems = document.querySelectorAll(".interest-item");
+          const selectedInterests = new Set();
+          const findNgosBtn = document.getElementById("findNgosBtn");
+          const deselectAllBtn = document.getElementById("deselectAllBtn");
+        
+          // Get NGO email from query param
+          const urlParams = new URLSearchParams(window.location.search);
+          const ngoEmail = urlParams.get('email');
+        
+          // Toggle selection
+          interestItems.forEach(item => {
+            item.addEventListener("click", () => {
+              const service = item.dataset.interest;
+              if (selectedInterests.has(service)) {
+                selectedInterests.delete(service);
+                item.classList.remove("selected");
+              } else {
+                selectedInterests.add(service);
+                item.classList.add("selected");
+              }
+            });
+          });
+        
+          // Deselect all
+          deselectAllBtn.addEventListener("click", () => {
+            selectedInterests.clear();
+            interestItems.forEach(item => item.classList.remove("selected"));
+          });
+        
+          // Submit selected services
+          findNgosBtn.addEventListener("click", async () => {
+            if (!ngoEmail) {
+              alert("NGO email not found!");
+              return;
+            }
+        
+            const servicesArray = Array.from(selectedInterests);
+            try {
+              const res = await fetch('/save-ngo-services', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: ngoEmail, services: servicesArray })
+              });
+        
+              const data = await res.json();
+              if (res.ok) {
+                console.log(data.message);
+                // Redirect to NGO profile after saving services
+                window.location.href = `/ngo_profile.html?email=${encodeURIComponent(ngoEmail)}`;
+              } else {
+                alert(data.message || "Failed to save services.");
+              }
+            } catch (err) {
+              console.error(err);
+              alert("Error saving services.");
+            }
+          });
+        });
+        </script>
+        
+        
+</body>
+</html>

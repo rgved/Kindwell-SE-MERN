@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Frequently Asked Questions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        :root {
+            --primary-color: #3f51b5;
+            --secondary-color: #fdd835;
+            --accent-color: #4caf50;
+            --text-color-dark: #333;
+            --text-color-light: #f4f4f4;
+            --bg-light: #f9f9f9;
+            --card-bg: #ffffff;
+            --card-shadow: rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition-speed: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color-dark);
+            background-color: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a { text-decoration: none; color: var(--primary-color); }
+        ul { list-style: none; }
+        h1, h2, h3 { font-weight: 600; }
+
+        /* Header */
+        .page-header { background-color: #fff; padding: 15px 0; box-shadow: 0 2px 4px var(--card-shadow); }
+        .page-header .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .brand-logo { display: flex; align-items: center; gap: 10px; }
+        .brand-logo img { height: 30px; width: auto; }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary-color); }
+        .page-header nav ul { display: flex; }
+        .page-header nav ul li { margin-left: 30px; }
+        .page-header nav ul li a { color: var(--text-color-dark); transition: color var(--transition-speed); }
+        .page-header nav ul li a:hover { color: var(--primary-color); }
+        .signin-btn { padding: 10px 20px; border-radius: 50px; background-color: var(--primary-color); color: #fff; border: none; }
+
+        /* Main FAQ Content */
+        .faq-main {
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .faq-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 15px 40px var(--card-shadow);
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .card-heading {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .card-subheading {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        /* Accordion Style */
+        .accordion-container {
+            text-align: left;
+        }
+        .accordion-item {
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        .accordion-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            cursor: pointer;
+            transition: color var(--transition-speed);
+        }
+        .accordion-header:hover {
+            color: var(--primary-color);
+        }
+        .accordion-header h3 {
+            font-size: 1.2rem;
+            color: var(--text-color-dark);
+            margin: 0;
+        }
+        .accordion-header .icon {
+            font-size: 1.5rem;
+            transition: transform var(--transition-speed);
+        }
+        .accordion-item.active .icon {
+            transform: rotate(180deg);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            padding: 0 20px;
+            color: #555;
+        }
+        .accordion-content p {
+            padding-bottom: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .faq-card { padding: 20px; }
+            .card-heading { font-size: 2rem; }
+            .card-subheading { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <div class="container header-content">
+            <div class="brand-logo">
+                <img src="../Image/onlylogo.png" alt="Kindwell Logo" style="height: 30px; width: auto;">
+                <a href="index.html" class="logo">Kindwell</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="../displayNGO.html">View NGOs Nearby</a></li>
+                    <li><a href="../contact.html">Contact us</a></li>
+                    <li><a href="#profile">My Profile</a></li>
+                </ul>
+            </nav>
+            <a href="../regAs.html"><button class="signin-btn">Sign in</button></a>
+        </div>
+    </header>
+
+    <main class="faq-main container">
+        <div class="faq-card">
+            <h1 class="card-heading">Frequently Asked Questions</h1>
+            <p class="card-subheading">Find answers to the most common questions about our platform and services.</p>
+
+            <div class="accordion-container" id="accordionContainer">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>What is Kindwell?</h3>
+                        <i class="fas fa-chevron-down icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Kindwell is a platform that connects passionate volunteers and generous donors with verified non-profit organizations. Our goal is to make it easy for you to find a cause you care about and make a direct impact.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>How can I donate through Kindwell?</h3>
+                        <i class="fas fa-chevron-down icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>You can donate directly to any NGO listed on our platform. We use secure third-party payment gateways to ensure your transaction is safe and transparent. Simply find an NGO you'd like to support and click the "Donate" button on their profile page.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>How do I become a volunteer?</h3>
+                        <i class="fas fa-chevron-down icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>To become a volunteer, you can sign up through our platform by creating a volunteer profile. You'll be able to select your interests and location, and we will match you with NGOs that need your help. You can then apply to volunteer for specific opportunities listed by the organizations.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Is Kindwell free to use?</h3>
+                        <i class="fas fa-chevron-down icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Yes, Kindwell is completely free for volunteers and NGOs. We believe that facilitating good deeds should not come at a cost.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>How are NGOs verified?</h3>
+                        <i class="fas fa-chevron-down icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>We work with trusted partners to verify the legal status and legitimacy of all NGOs listed on our platform. We ensure they have the necessary certifications and a track record of good work before they can join our community.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const parentItem = header.parentElement;
+                    const accordionContent = parentItem.querySelector('.accordion-content');
+
+                    if (parentItem.classList.contains('active')) {
+                        parentItem.classList.remove('active');
+                        accordionContent.style.maxHeight = null;
+                    } else {
+                        // Close all other open items
+                        document.querySelectorAll('.accordion-item.active').forEach(item => {
+                            item.classList.remove('active');
+                            item.querySelector('.accordion-content').style.maxHeight = null;
+                        });
+
+                        // Open the clicked item
+                        parentItem.classList.add('active');
+                        accordionContent.style.maxHeight = accordionContent.scrollHeight + "px";
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+/* General Styles */
+:root {
+    --primary-color: #3f51b5;
+    --secondary-color: #fdd835;
+    --accent-color: #4caf50;
+    --text-color-dark: #333;
+    --text-color-light: #f4f4f4;
+    --bg-light: #f9f9f9;
+    --card-bg: #ffffff;
+    --card-shadow: rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+    --transition-speed: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color-dark);
+    background-color: var(--bg-light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a { text-decoration: none; color: var(--primary-color); }
+ul { list-style: none; }
+h1, h2, h3 { font-weight: 600; }
+
+/* Header (consistent with other pages) */
+.page-header { background-color: #fff; padding: 15px 0; box-shadow: 0 2px 4px var(--card-shadow); }
+.page-header .header-content { display: flex; justify-content: space-between; align-items: center; }
+.brand-logo { display: flex; align-items: center; gap: 10px; }
+.brand-logo img { height: 30px; width: auto; }
+.logo { font-size: 1.8rem; font-weight: 700; color: var(--primary-color); }
+.page-header nav ul { display: flex; }
+.page-header nav ul li { margin-left: 30px; }
+.page-header nav ul li a { color: var(--text-color-dark); transition: color var(--transition-speed); }
+.page-header nav ul li a:hover { color: var(--primary-color); }
+.signin-btn { padding: 10px 20px; border-radius: 50px; background-color: var(--primary-color); color: #fff; border: none; }
+
+/* Profile Page Main Content */
+.profile-main {
+    padding: 40px 0;
+}
+.profile-card {
+    display: flex;
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px var(--card-shadow);
+    overflow: hidden;
+}
+
+.profile-sidebar {
+    width: 300px;
+    background-color: #d3e9f4; /* Light blue background for a user-focused feel */
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.profile-photo-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 3px solid var(--primary-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+.profile-photo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-name {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: var(--primary-color);
+}
+.user-details p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.user-details p i {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+.edit-profile-btn {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--primary-color);
+    border-radius: 50px;
+    background-color: transparent;
+    color: var(--primary-color);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    margin-top: 20px;
+}
+.edit-profile-btn:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+/* Interest tags */
+.interest-tag {
+    display: inline-block;
+    background-color: #d3e9f4; /* light blue */
+    color: #006400; /* dark green text */
+    padding: 5px 12px;
+    margin: 4px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  
+  .interest-tag:hover {
+    background-color: #006400;
+    color: #fff;
+    cursor: default;
+  }
+  
+
+/* Profile Content Section */
+.profile-content {
+    flex-grow: 1;
+    padding: 40px;
+}
+.user-interests {
+    margin-bottom: 40px;
+}
+.user-interests h2 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+.interests-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.tag {
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.edit-interests-btn {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color var(--transition-speed);
+}
+.edit-interests-btn:hover {
+    color: #303f9f;
+}
+
+.my-contributions {
+    margin-bottom: 40px;
+}
+.my-contributions h2 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+.contribution-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+.stat-item {
+    background-color: #f8f8f8;
+    border-radius: var(--border-radius);
+    padding: 20px;
+    flex: 1;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.stat-item h3 {
+    font-size: 1.2rem;
+    color: #666;
+}
+.stat-item p {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-top: 5px;
+}
+
+.recent-activity {
+    margin-bottom: 40px;
+}
+.recent-activity h2 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+.activity-list {
+    border: 1px solid #eee;
+    border-radius: var(--border-radius);
+    padding: 20px;
+}
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+.activity-item:last-child {
+    border-bottom: none;
+}
+.activity-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+.activity-item p {
+    margin: 0;
+    color: #555;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .profile-card {
+        flex-direction: column;
+    }
+    .profile-sidebar {
+        width: 100%;
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
+        padding: 30px;
+    }
+    .profile-content {
+        padding: 30px;
+    }
+    .contribution-stats {
+        flex-direction: column;
+    }
+}
+@media (max-width: 768px) {
+    .profile-sidebar {
+        padding: 20px;
+    }
+    .profile-content {
+        padding: 20px;
+    }
+    .user-name {
+        font-size: 1.8rem;
+    }
+    .edit-profile-btn {
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+}

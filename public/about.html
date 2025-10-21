@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="about.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+   <header class="page-header">
+        <div class="container header-content">
+            <div class="brand-logo">
+                <img src="Image/onlylogo.png" alt="Kindwell Logo" style="height: 30px; width: auto;">
+                <a href="index.html" class="logo">Kindwell</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="all-ngos.html">View NGOs Nearby</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                    <li><a href="#profile">My Profile</a></li>
+                </ul>
+            </nav>
+            <button class="signin-btn">Sign in</button>
+        </div>
+    </header>
+
+    <main class="about-main container">
+        <h1 class="about-heading">Our Mission</h1>
+        <p class="about-subheading">Connecting compassion with action, one click at a time.</p>
+        
+        <div class="about-content">
+            <div class="content-text">
+                <p>Welcome to Kindwell, the platform where smart charity meets real-world impact. We believe that everyone, regardless of their background or location, has the power to make a difference. Our mission is to bridge the gap between compassionate individuals and the non-profit organizations that are working tirelessly to change the world.</p>
+                <p>We do this by providing a seamless, transparent, and efficient platform that empowers you to discover, donate to, and volunteer with verified NGOs. Whether you are a student looking to help out in your community, a professional wanting to lend your skills, or a generous donor hoping to find a trustworthy cause, Kindwell is your guide.</p>
+            </div>
+            <div class="content-image">
+                <img src="https://via.placeholder.com/600x400/D3EAD3/555555?text=Our+Mission+Image" alt="Our Mission">
+            </div>
+        </div>
+
+        <div class="our-values">
+            <h2 class="values-heading">Our Values</h2>
+            <div class="values-grid">
+                <div class="value-item">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Transparency</h3>
+                    <p>We ensure that every donation and volunteer effort is accounted for, providing you with real-time updates on its impact.</p>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-heart"></i>
+                    <h3>Empathy</h3>
+                    <p>Our work is driven by a deep sense of compassion for those in need, and we strive to foster the same in our community.</p>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Innovation</h3>
+                    <p>We use technology to simplify the process of giving and volunteering, making it more accessible and effective for everyone.</p>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-users"></i>
+                    <h3>Community</h3>
+                    <p>We believe that a collective effort can create a greater impact. We are a platform built by and for a community of givers.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="about.js"></script>
+</body>
+<style>
+    /* General & Header styles are consistent with other pages */
+:root {
+    --primary-color: #3f51b5;
+    --secondary-color: #fdd835;
+    --accent-color: #4caf50;
+    --text-color-dark: #333;
+    --bg-light: #f9f9f9;
+    --card-bg: #ffffff;
+    --card-shadow: rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+    --transition-speed: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color-dark);
+    background-color: var(--bg-light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a { text-decoration: none; color: var(--primary-color); }
+ul { list-style: none; }
+h1, h2, h3 { font-weight: 600; }
+
+.page-header { background-color: #fff; padding: 15px 0; box-shadow: 0 2px 4px var(--card-shadow); }
+.page-header .header-content { display: flex; justify-content: space-between; align-items: center; }
+.page-header .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary-color); }
+.page-header nav ul { display: flex; }
+.page-header nav ul li { margin-left: 30px; }
+.page-header nav ul li a { color: var(--text-color-dark); transition: color var(--transition-speed); }
+.page-header nav ul li a:hover { color: var(--primary-color); }
+.signin-btn { padding: 10px 20px; border-radius: 50px; background-color: var(--primary-color); color: #fff; border: none; }
+
+/* About Page Specific Styles */
+.about-main {
+    padding: 40px 0;
+}
+.about-heading { font-size: 2.5rem; color: var(--primary-color); text-align: center; margin-bottom: 10px; }
+.about-subheading { font-size: 1.1rem; color: #666; text-align: center; margin-bottom: 40px; }
+
+.about-content {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 60px;
+}
+.content-text { flex: 1; }
+.content-text p { color: #555; margin-bottom: 20px; }
+.content-image { flex: 1; }
+.content-image img { width: 100%; height: auto; border-radius: var(--border-radius); box-shadow: 0 10px 30px var(--card-shadow); }
+
+.our-values {
+    text-align: center;
+}
+.values-heading { font-size: 2rem; color: var(--primary-color); margin-bottom: 30px; }
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+.value-item {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: 0 5px 20px var(--card-shadow);
+    transition: transform var(--transition-speed);
+}
+.value-item:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+.value-item i { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 15px; }
+.value-item h3 { font-size: 1.3rem; margin-bottom: 10px; }
+.value-item p { font-size: 0.95rem; color: #555; }
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .about-content { flex-direction: column; }
+    .content-image { order: -1; } /* Puts the image at the top on smaller screens */
+}
+@media (max-width: 768px) {
+    .about-heading { font-size: 2rem; }
+    .about-subheading { font-size: 1rem; }
+    .values-grid { grid-template-columns: 1fr; }
+}
+</style>
+</html>

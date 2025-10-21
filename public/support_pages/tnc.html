@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions</title>
+    <link rel="stylesheet" href="terms.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="page-header">
+        <div class="container header-content">
+            <div class="brand-logo">
+                <img src="Image/onlylogo.png" alt="Kindwell Logo" style="height: 30px; width: auto;">
+                <a href="index.html" class="logo">Kindwell</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="all-ngos.html">View NGOs Nearby</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                    <li><a href="#profile">My Profile</a></li>
+                </ul>
+            </nav>
+            <button class="signin-btn">Sign in</button>
+        </div>
+    </header>
+
+    <main class="terms-main container">
+        <div class="terms-card">
+            <h1 class="card-heading">Terms & Conditions</h1>
+            <p class="last-updated">Last Updated: September 17, 2025</p>
+            
+            <section class="section">
+                <h2>1. Acceptance of Terms</h2>
+                <p>By accessing or using the Kindwell platform ("the Service"), you agree to be bound by these Terms and Conditions and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using or accessing this site.</p>
+            </section>
+            
+            <section class="section">
+                <h2>2. User Responsibilities</h2>
+                <p>You agree to use the Service only for lawful purposes. You are responsible for all your activities on the platform, including any content you post and any interactions with other users or organizations. You agree not to use the Service to:</p>
+                <ul>
+                    <li>Engage in any illegal activities.</li>
+                    <li>Harass, abuse, or harm another person or organization.</li>
+                    <li>Post false, misleading, or fraudulent information.</li>
+                    <li>Attempt to gain unauthorized access to the Service.</li>
+                </ul>
+            </section>
+            
+            <section class="section">
+                <h2>3. Donations and Volunteering</h2>
+                <p>Kindwell is a platform that facilitates connections between donors/volunteers and non-profit organizations. We are not a fundraising organization and do not directly handle funds. All donations are processed through third-party payment processors. While we strive to verify all NGOs on our platform, we cannot guarantee the activities of any organization. Please perform your own due diligence before donating or volunteering.</p>
+            </section>
+            
+            <section class="section">
+                <h2>4. Intellectual Property</h2>
+                <p>The content, features, and functionality of the Service, including but not limited to the text, graphics, logos, and images, are the exclusive property of Kindwell and are protected by copyright, trademark, and other intellectual property laws.</p>
+            </section>
+            
+            <section class="section">
+                <h2>5. Limitation of Liability</h2>
+                <p>In no event shall Kindwell, its affiliates, or its employees be liable for any damages arising out of the use or inability to use the Service, even if Kindwell has been notified of the possibility of such damage. This includes, without limitation, direct, indirect, incidental, punitive, and consequential damages.</p>
+            </section>
+            
+            <section class="section">
+                <h2>6. Changes to Terms</h2>
+                <p>Kindwell reserves the right to modify these Terms and Conditions at any time. Your continued use of the Service after any such changes constitutes your acceptance of the new Terms.</p>
+            </section>
+            
+            <section class="section">
+                <h2>7. Governing Law</h2>
+                <p>These Terms and Conditions are governed by and construed in accordance with the laws of Mumbai, Maharashtra, India, and you irrevocably submit to the exclusive jurisdiction of the courts in that State or location.</p>
+            </section>
+        </div>
+    </main>
+</body>
+<style>
+    /* General Styles (consistent with other pages) */
+:root {
+    --primary-color: #3f51b5;
+    --secondary-color: #fdd835;
+    --accent-color: #4caf50;
+    --text-color-dark: #333;
+    --text-color-light: #f4f4f4;
+    --bg-light: #f9f9f9;
+    --card-bg: #ffffff;
+    --card-shadow: rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+    --transition-speed: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color-dark);
+    background-color: var(--bg-light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a { text-decoration: none; color: var(--primary-color); }
+ul { list-style: none; }
+h1, h2, h3 { font-weight: 600; }
+
+/* Header (consistent with other pages) */
+.page-header { background-color: #fff; padding: 15px 0; box-shadow: 0 2px 4px var(--card-shadow); }
+.page-header .header-content { display: flex; justify-content: space-between; align-items: center; }
+.brand-logo { display: flex; align-items: center; gap: 10px; }
+.logo { font-size: 1.8rem; font-weight: 700; color: var(--primary-color); }
+.page-header nav ul { display: flex; }
+.page-header nav ul li { margin-left: 30px; }
+.page-header nav ul li a { color: var(--text-color-dark); transition: color var(--transition-speed); }
+.page-header nav ul li a:hover { color: var(--primary-color); }
+.signin-btn { padding: 10px 20px; border-radius: 50px; background-color: var(--primary-color); color: #fff; border: none; }
+
+/* Main Content Styles */
+.terms-main {
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.terms-card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: 0 15px 40px var(--card-shadow);
+    padding: 40px;
+    max-width: 900px;
+    width: 100%;
+}
+
+.card-heading {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 10px;
+}
+.last-updated {
+    font-size: 0.9rem;
+    color: #888;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section {
+    margin-bottom: 30px;
+}
+.section h2 {
+    font-size: 1.5rem;
+    color: var(--text-color-dark);
+    margin-bottom: 10px;
+}
+.section p {
+    color: #555;
+    margin-bottom: 10px;
+}
+.section ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    color: #555;
+}
+.section li {
+    margin-bottom: 5px;
+}
+
+@media (max-width: 768px) {
+    .terms-card {
+        padding: 20px;
+    }
+    .card-heading {
+        font-size: 2rem;
+    }
+}
+</style>
+</html>

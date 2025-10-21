@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <link rel="stylesheet" href="personal_profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="profile-page-wrapper">
+   <header class="page-header">
+        <div class="container header-content">
+            <div class="brand-logo">
+                <img src="Image/onlylogo.png" alt="Kindwell Logo" style="height: 30px; width: auto;">
+                <a href="index.html" class="logo">Kindwell</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="displayNGO.html">View NGOs Nearby</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                    <li><a href="#profile">My Profile</a></li>
+                </ul>
+            </nav>
+            <button class="signin-btn">Sign in</button>
+        </div>
+    </header>
+
+        <main class="profile-main container">
+            <div class="profile-card">
+                <div class="profile-sidebar">
+                    <div class="profile-photo-circle animated-logo">
+                        <img src="https://via.placeholder.com/150/d3e9f4/FFFFFF?text=P+P" alt="Profile Picture">
+                    </div>
+                    <h1 class="user-name" id="user-name">Loading...</h1>
+                    <div class="user-details">
+                      <p><i class="fas fa-briefcase"></i> <span id="user-profession">Loading...</span></p>
+                      <p><i class="fas fa-calendar-alt"></i> Age: <span id="user-age">Loading...</span></p>
+                      <p><i class="fas fa-map-marker-alt"></i> <span id="user-location">Loading...</span></p>
+                    </div>
+                    
+                    <button class="edit-profile-btn"><i class="fas fa-edit"></i> Edit Profile</button>
+                </div>
+                
+                <div class="profile-content">
+                    <section class="user-interests">
+                        <h2>My Interests</h2>
+                        <div class="interests-tags" id="user-interests">Loading...</div>
+                      </section>
+                      
+                      <section class="my-contributions">
+                        <h2>My Contributions</h2>
+                        <div class="contribution-stats">
+                          <div class="stat-item">
+                            <h3>Total Donations</h3>
+                            <p id="total-donations">Loading...</p>
+                          </div>
+                          <!-- <div class="stat-item">
+                            <h3>Volunteer Hours</h3>
+                            <p id="volunteer-hours">Loading...</p>
+                          </div>
+                          <div class="stat-item">
+                            <h3>NGOs Supported</h3>
+                            <p id="ngos-supported">Loading...</p>
+                          </div> -->
+                        </div>
+                      </section>
+                      
+                    
+                    <!-- <section class="my-contributions">
+                        <h2>My Contributions</h2>
+                        <div class="contribution-stats">
+                            <div class="stat-item">
+                                <h3>Total Donations</h3>
+                                <p>₹ 5,000</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>Volunteer Hours</h3>
+                                <p>45 hrs</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>NGOs Supported</h3>
+                                <p>3</p>
+                            </div>
+                        </div>
+                    </section> -->
+
+                    <section class="recent-activity">
+                        <h2>Recent Activity</h2>
+                        <section class="my-volunteered-ngos">
+                            <div id="volunteered-ngos-list" class="ngo-list"></div>
+                          </section>
+                          
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+          let user;
+        
+          // --------- 1️⃣ Load user info ---------
+          try {
+            console.log("🟢 Loading user data...");
+            const resUsers = await fetch('/get-users');
+            if (!resUsers.ok) throw new Error("Failed to fetch user data");
+        
+            const users = await resUsers.json();
+            if (!users || users.length === 0) {
+              document.getElementById("user-name").textContent = "No user found.";
+              return;
+            }
+        
+            user = users[0];
+            document.getElementById("user-name").textContent = user.name || "Unknown User";
+            document.getElementById("user-profession").textContent = user.work || "Not specified";
+            document.getElementById("user-age").textContent = user.age ? `${user.age}` : "N/A";
+            document.getElementById("user-location").textContent = user.address || "N/A";
+        
+            const photo = document.querySelector(".profile-photo-circle img");
+            photo.src = user.profilePic ? `/uploads/${user.profilePic}` : "https://via.placeholder.com/150/d3e9f4/FFFFFF?text=User";
+        
+            // ✅ Fetch and display interests as tags
+            try {
+              const resInterests = await fetch(`/get-user-interests/${encodeURIComponent(user.email)}`);
+              if (resInterests.ok) {
+                const interests = await resInterests.json();
+                const interestsContainer = document.getElementById("user-interests");
+                interestsContainer.innerHTML = ""; // clear placeholder
+        
+                if (interests.length === 0) {
+                  interestsContainer.textContent = "No interests selected";
+                } else {
+                  interests.forEach(interest => {
+                    const tag = document.createElement("span");
+                    tag.className = "interest-tag";
+                    tag.textContent = interest;
+                    interestsContainer.appendChild(tag);
+                  });
+                }
+              }
+            } catch (err) {
+              console.error("❌ Error fetching interests:", err);
+              document.getElementById("user-interests").textContent = "Failed to load interests";
+            }
+        
+            // ✅ Fetch total donations from 'donations' collection
+            const resDonations = await fetch(`/get-total-donations/${encodeURIComponent(user.email)}`);
+            if (resDonations.ok) {
+              const { totalAmount } = await resDonations.json();
+              document.getElementById("total-donations").textContent = `₹ ${totalAmount || 0}`;
+            } else {
+              document.getElementById("total-donations").textContent = "₹ 0";
+            }
+        
+          } catch (err) {
+            console.error("❌ Error loading user profile:", err);
+            document.getElementById("user-name").textContent = "Failed to load user data.";
+            document.getElementById("total-donations").textContent = "₹ 0";
+          }
+        
+          // --------- 2️⃣ Load all volunteered NGOs ---------
+          try {
+            console.log("🟢 Loading all volunteered NGOs...");
+            const resVols = await fetch(`/get-volunteers`);
+            if (!resVols.ok) throw new Error("Failed to fetch volunteered NGOs");
+        
+            const ngos = await resVols.json();
+            const container = document.getElementById("volunteered-ngos-list");
+            container.innerHTML = "";
+        
+            if (!ngos || ngos.length === 0) {
+              container.textContent = "No NGOs to display.";
+            } else {
+              ngos.forEach(entry => {
+                const card = document.createElement("div");
+                card.className = "ngo-card";
+                card.innerHTML = `
+                  <img src="/uploads/${entry.ngo.logo || 'placeholder.png'}" alt="${entry.ngo.name}" class="ngo-logo">
+                  <h3>${entry.ngo.name}</h3>
+                  <p><strong>Mission:</strong> ${entry.ngo.mission}</p>
+                  <p><strong>Location:</strong> ${entry.ngo.location}</p>
+                `;
+                container.appendChild(card);
+              });
+            }
+        
+          } catch (err) {
+            console.error("❌ Error loading volunteered NGOs:", err);
+            document.getElementById("volunteered-ngos-list").textContent = "Failed to load volunteered NGOs.";
+          }
+        });
+        </script>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+</body>
+</html>
